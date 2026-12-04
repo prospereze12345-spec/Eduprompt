@@ -15,8 +15,7 @@ STORAGES = {
 }
 MEDIA_ROOT = BASE_DIR / ".test-media"
 
-# The legacy grammar_checker app has no complete migration history; let Django
-# create its model tables directly in the disposable CI test database.
+# These older apps have no migrations; sync their tables in the test database.
 MIGRATION_MODULES = {
     "users": None,
     "quiz_generator": None,
