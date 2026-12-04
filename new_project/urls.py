@@ -25,7 +25,6 @@ from django.contrib.sitemaps.views import sitemap
 from seo_pages.sitemaps import SeoPageSitemap
 
 sitemaps = {
-    "static": StaticViewSitemap,
     "seo": SeoPageSitemap,
 }
 
