@@ -2,6 +2,8 @@
 from .settings import *  # noqa: F403
 
 DEBUG = False
+ALLOWED_HOSTS = ["testserver", "localhost", "127.0.0.1"]
+ROOT_URLCONF = "new_project.urls"
 SECRET_KEY = "ci-only-eduprompt-test-secret"
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "eduprompt-tests"}}
