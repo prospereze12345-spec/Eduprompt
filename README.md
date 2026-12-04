@@ -1,37 +1,96 @@
-Hi, I'm Ezeh Prosper
- Backend Engineer | Distributed Systems Specialist | Founder of EduPrompt.com.ng
+# Eduprompt
 
-I am a Software Engineer focused on building scalable, fault-tolerant distributed systems and secure payment infrastructures. I specialize in architecting production-grade Python/Django applications that handle failure gracefully.
+Eduprompt is a Django web application with tools for studying, writing and working with documents.
 
- I’m currently: Scaling EduPrompt, an AI-powered EdTech platform.
- Key Interests: Idempotency, Event-Driven Architecture, and NLP Engine Design.
- Security Focus: Eliminating attack surfaces via Magic Link Auth and OWASP-aligned architecture.
+Website: https://eduprompt.com.ng
 
----
+## Features
 
- Featured Project: EduPrompt
+The project includes pages and apps for:
 
-EduPrompt.com.ng is an AI-powered platform designed to bridge the gap in quality digital education.
+- AI-assisted question solving
+- Quiz generation
+- Essay and project writing
+- Grammar checking
+- Notes and study planning
+- User accounts
+- Blog and SEO pages
 
- Technical Highlights:
-Custom NLP Engine: Engineered a text rewriting engine in pure Python with zero 3rd-party AI API dependencies.
-Fault-Tolerant Payments: Implemented idempotent transaction reversal logic achieving 0% user financial loss.
-Scalable Task Processing: Utilized Redis and Celery for asynchronous processing and API abuse prevention.
-Passwordless Security: Built a cryptographically signed Magic Link Authentication system.
+Some features depend on external services and their environment configuration.
 
----
+## Stack
 
- Tech Stack
+- Python and Django 5.2
+- Django templates
+- HTML, CSS and JavaScript
+- PostgreSQL configuration through `dj-database-url`
+- Cloudinary
+- Redis/Upstash integrations
+- Django Allauth
+- NLP and document-processing packages, including NLTK, spaCy and TextBlob
 
-Backend: Python, Django, DRF, Celery, Redis, WebSockets |
-Databases: PostgreSQL, SQL, NoSQL, Schema Design |
-DevOps: Docker, Kubernetes, CI/CD, Render, AWS, Prometheus, Grafana |
-Security: JWT, OAuth2, Magic Link, Rate Limiting, OWASP Top 10 |
+## Project layout
 
+```text
+new_project/       Django settings and URL configuration
+users/             User and account functionality
+ai_solver/         Question-solving features
+quiz_generator/    Quiz generation
+essay/             Essay workflows
+project_writer/    Project-writing workflows
+grammar_checker/   Grammar tools
+note/              Notes
+blog/              Blog pages
+seo_pages/         SEO landing pages
+templates/         Django templates
+static/            CSS, JavaScript and other static files
+```
 
+## Run locally
 
-Connect with Me
-website: [eduprompt.com.ng](https://eduprompt.com.ng)
-LinkedIn: [Prosper Ezeh](https://www.linkedin.com/in/prosper-ezeh-21a002228/)
-Twitter: https://x.com/SomtoCodes
-Email: prospereze12345@gmail.com
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the requirements:
+
+```bash
+pip install -r requirements.txt
+```
+
+Set the environment variables needed for the database, email, media storage, Redis and any external services you plan to use.
+
+Then run:
+
+```bash
+python manage.py check
+python manage.py migrate
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/.
+
+## Before deployment
+
+Review `new_project/settings.py` and make sure production uses `DEBUG=False`, a strong secret key, restricted `ALLOWED_HOSTS` and secure cookie settings. Do not use development settings on a public deployment.
+
+The project has limited automated test coverage at the moment. Important areas to add tests for include account access, permissions, uploads and the external service integrations.
+
+## Contact
+
+- Website: https://eduprompt.com.ng
+- LinkedIn: https://www.linkedin.com/in/prosper-ezeh-21a002228/
