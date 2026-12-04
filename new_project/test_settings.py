@@ -14,3 +14,7 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 MEDIA_ROOT = BASE_DIR / ".test-media"
+
+# The legacy grammar_checker app has no complete migration history; let Django
+# create its model tables directly in the disposable CI test database.
+MIGRATION_MODULES = {"grammar_checker": None}
