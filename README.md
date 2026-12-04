@@ -1,71 +1,80 @@
 # Eduprompt
 
-Eduprompt is a Django-based educational and productivity web application. Its codebase brings together study-support, writing and learning tools behind a server-rendered web interface.
+Eduprompt is a Django web application with tools for studying, writing and working with documents.
 
-**Website:** https://eduprompt.com.ng
+Website: https://eduprompt.com.ng
 
-## Application areas
+## Features
 
-The repository contains Django apps and templates for:
+The project includes pages and apps for:
 
-- AI-assisted question solving.
-- Quiz generation.
-- Essay and project-writing workflows.
-- Grammar checking and writing assistance.
-- Notes and study-planning pages.
-- User registration and account flows.
-- Blog and SEO landing-page content.
-- Additional student-facing dashboards and learning utilities.
+- AI-assisted question solving
+- Quiz generation
+- Essay and project writing
+- Grammar checking
+- Notes and study planning
+- User accounts
+- Blog and SEO pages
 
-The exact availability of individual features depends on the current deployment configuration and third-party service credentials.
+Some features depend on external services and their environment configuration.
 
-## Technology
+## Stack
 
-- Python
-- Django 5.2
+- Python and Django 5.2
 - Django templates
 - HTML, CSS and JavaScript
 - PostgreSQL configuration through `dj-database-url`
-- Cloudinary integration for media
+- Cloudinary
 - Redis/Upstash integrations
-- Django Allauth for account features
-- NLP and document-processing libraries, including NLTK, spaCy, TextBlob and PDF/document utilities
+- Django Allauth
+- NLP and document-processing packages, including NLTK, spaCy and TextBlob
 
-## Project structure
+## Project layout
 
 ```text
-.
-├── new_project/       # Django project configuration and URL routing
-├── users/             # User/account functionality
-├── ai_solver/         # AI-assisted question-solving app
-├── quiz_generator/    # Quiz generation
-├── essay/             # Essay-related workflows
-├── project_writer/    # Project-writing workflows
-├── grammar_checker/   # Grammar and writing tools
-├── note/              # Notes functionality
-├── blog/              # Blog content
-├── seo_pages/         # SEO landing pages
-├── templates/         # Server-rendered HTML templates
-└── static/            # CSS, JavaScript and static assets
+new_project/       Django settings and URL configuration
+users/             User and account functionality
+ai_solver/         Question-solving features
+quiz_generator/    Quiz generation
+essay/             Essay workflows
+project_writer/    Project-writing workflows
+grammar_checker/   Grammar tools
+note/              Notes
+blog/              Blog pages
+seo_pages/         SEO landing pages
+templates/         Django templates
+static/            CSS, JavaScript and other static files
 ```
 
-## Local development
+## Run locally
 
-Create and activate a Python virtual environment:
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-# macOS / Linux
-# source .venv/bin/activate
+```
 
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the requirements:
+
+```bash
 pip install -r requirements.txt
 ```
 
-Configure the environment variables required by the database, email, media storage, Redis and any external AI/document services. Never commit real API keys or production credentials.
+Set the environment variables needed for the database, email, media storage, Redis and any external services you plan to use.
 
-Run Django checks and migrations before starting the development server:
+Then run:
 
 ```bash
 python manage.py check
@@ -75,11 +84,11 @@ python manage.py runserver
 
 Open http://127.0.0.1:8000/.
 
-## Security and maintenance
+## Before deployment
 
-Before deploying, review `new_project/settings.py` carefully. Production settings must use a strong secret key, disable debug mode, restrict allowed hosts, and enable secure cookie and HTTPS settings. Do not use development defaults in a public deployment.
+Review `new_project/settings.py` and make sure production uses `DEBUG=False`, a strong secret key, restricted `ALLOWED_HOSTS` and secure cookie settings. Do not use development settings on a public deployment.
 
-The currently visible app-level test modules are Django placeholders. Add automated tests for authentication, permissions, AI-provider failures, file uploads, quiz generation and writing workflows.
+The project has limited automated test coverage at the moment. Important areas to add tests for include account access, permissions, uploads and the external service integrations.
 
 ## Contact
 
