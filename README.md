@@ -1,37 +1,87 @@
-Hi, I'm Ezeh Prosper
- Backend Engineer | Distributed Systems Specialist | Founder of EduPrompt.com.ng
+# Eduprompt
 
-I am a Software Engineer focused on building scalable, fault-tolerant distributed systems and secure payment infrastructures. I specialize in architecting production-grade Python/Django applications that handle failure gracefully.
+Eduprompt is a Django-based educational and productivity web application. Its codebase brings together study-support, writing and learning tools behind a server-rendered web interface.
 
- I’m currently: Scaling EduPrompt, an AI-powered EdTech platform.
- Key Interests: Idempotency, Event-Driven Architecture, and NLP Engine Design.
- Security Focus: Eliminating attack surfaces via Magic Link Auth and OWASP-aligned architecture.
+**Website:** https://eduprompt.com.ng
 
----
+## Application areas
 
- Featured Project: EduPrompt
+The repository contains Django apps and templates for:
 
-EduPrompt.com.ng is an AI-powered platform designed to bridge the gap in quality digital education.
+- AI-assisted question solving.
+- Quiz generation.
+- Essay and project-writing workflows.
+- Grammar checking and writing assistance.
+- Notes and study-planning pages.
+- User registration and account flows.
+- Blog and SEO landing-page content.
+- Additional student-facing dashboards and learning utilities.
 
- Technical Highlights:
-Custom NLP Engine: Engineered a text rewriting engine in pure Python with zero 3rd-party AI API dependencies.
-Fault-Tolerant Payments: Implemented idempotent transaction reversal logic achieving 0% user financial loss.
-Scalable Task Processing: Utilized Redis and Celery for asynchronous processing and API abuse prevention.
-Passwordless Security: Built a cryptographically signed Magic Link Authentication system.
+The exact availability of individual features depends on the current deployment configuration and third-party service credentials.
 
----
+## Technology
 
- Tech Stack
+- Python
+- Django 5.2
+- Django templates
+- HTML, CSS and JavaScript
+- PostgreSQL configuration through `dj-database-url`
+- Cloudinary integration for media
+- Redis/Upstash integrations
+- Django Allauth for account features
+- NLP and document-processing libraries, including NLTK, spaCy, TextBlob and PDF/document utilities
 
-Backend: Python, Django, DRF, Celery, Redis, WebSockets |
-Databases: PostgreSQL, SQL, NoSQL, Schema Design |
-DevOps: Docker, Kubernetes, CI/CD, Render, AWS, Prometheus, Grafana |
-Security: JWT, OAuth2, Magic Link, Rate Limiting, OWASP Top 10 |
+## Project structure
 
+```text
+.
+├── new_project/       # Django project configuration and URL routing
+├── users/             # User/account functionality
+├── ai_solver/         # AI-assisted question-solving app
+├── quiz_generator/    # Quiz generation
+├── essay/             # Essay-related workflows
+├── project_writer/    # Project-writing workflows
+├── grammar_checker/   # Grammar and writing tools
+├── note/              # Notes functionality
+├── blog/              # Blog content
+├── seo_pages/         # SEO landing pages
+├── templates/         # Server-rendered HTML templates
+└── static/            # CSS, JavaScript and static assets
+```
 
+## Local development
 
-Connect with Me
-website: [eduprompt.com.ng](https://eduprompt.com.ng)
-LinkedIn: [Prosper Ezeh](https://www.linkedin.com/in/prosper-ezeh-21a002228/)
-Twitter: https://x.com/SomtoCodes
-Email: prospereze12345@gmail.com
+Create and activate a Python virtual environment:
+
+```bash
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS / Linux
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Configure the environment variables required by the database, email, media storage, Redis and any external AI/document services. Never commit real API keys or production credentials.
+
+Run Django checks and migrations before starting the development server:
+
+```bash
+python manage.py check
+python manage.py migrate
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/.
+
+## Security and maintenance
+
+Before deploying, review `new_project/settings.py` carefully. Production settings must use a strong secret key, disable debug mode, restrict allowed hosts, and enable secure cookie and HTTPS settings. Do not use development defaults in a public deployment.
+
+The currently visible app-level test modules are Django placeholders. Add automated tests for authentication, permissions, AI-provider failures, file uploads, quiz generation and writing workflows.
+
+## Contact
+
+- Website: https://eduprompt.com.ng
+- LinkedIn: https://www.linkedin.com/in/prosper-ezeh-21a002228/
