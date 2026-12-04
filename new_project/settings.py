@@ -359,20 +359,29 @@ import os
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "noreply@eduprompt.com.ng")
 
 # Add your custom domain here:
+# Hosts accepted in production and local development.
 ALLOWED_HOSTS = [
-    "eduprompt-t5x3.onrender.com", 
-    "127.0.0.1", 
+    "eduprompt.com.ng",
+    "www.eduprompt.com.ng",
+    ".eduprompt.com.ng",
+    "eduprompt-j419.onrender.com",
+    "eduprompt-t5x3.onrender.com",
+    "127.0.0.1",
     "localhost",
-    "eduprompt.com.ng",           # ADD THIS
-    "www.eduprompt.com.ng",       # ADD THIS
-    ".eduprompt.com.ng",          # ADD THIS (wildcard for all subdomains)
 ]
 
+# Render supplies the service hostname at runtime; include it automatically.
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
 CSRF_TRUSTED_ORIGINS = [
+    "https://eduprompt.com.ng",
+    "https://www.eduprompt.com.ng",
+    "https://eduprompt-j419.onrender.com",
     "https://eduprompt-t5x3.onrender.com",
-    "https://eduprompt.com.ng",    # ADD THIS
-    "https://www.eduprompt.com.ng", # ADD THIS
 ]
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
 
 
 
