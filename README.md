@@ -88,7 +88,9 @@ Open http://127.0.0.1:8000/.
 
 Review `new_project/settings.py` and make sure production uses `DEBUG=False`, a strong secret key, restricted `ALLOWED_HOSTS` and secure cookie settings. Do not use development settings on a public deployment.
 
-The project has limited automated test coverage at the moment. Important areas to add tests for include account access, permissions, uploads and the external service integrations.
+## Automated testing
+
+The repository includes automated tests for selected account flows, quiz subscription and usage rules, and project-writing input validation. GitHub Actions runs the configured checks and test suite on pushes and pull requests. This is a focused baseline, not comprehensive coverage; permissions, uploads, external-service failure handling and other critical paths still need broader tests.
 
 ## Contact
 
